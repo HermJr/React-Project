@@ -1,17 +1,18 @@
+import { getAllByTitle } from '@testing-library/dom';
 import './Modal.css'
 
-function Modal() {
+function Modal({ title }) {
   return (
-    <div>
+    <>
       <div className="modal">
-        <p className="modal__title">Are you sure?</p>
+        <p className="modal__title">{getAllByTitle}</p>
         <div className="modal__buttons">
-          <button className="btn btn__cancel">Cancel</button>
-          <button className="btn">Confirm</button>
+          <button onClick={() => console.log('cancel')} className="btn btn__cancel">Cancel</button>
+          <button onClick={() => console.log('confirm')} className="btn">Confirm</button>
         </div>
       </div>
       <div className="backdrop" />
-    </div>
+    </>
   );
 }
 

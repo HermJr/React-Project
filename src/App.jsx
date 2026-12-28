@@ -7,12 +7,24 @@ function App() {
   return (
     <div>
       <Title />
-      <div className="todo__wrapper">
-        <Todo />
-        <Todo />
-        <Todo />
+      <div>
+        <input type="text"  onChange={(event) => {
+          console.log(event.target.value)
+        }} />
+        <button>Add todo</button>
       </div>
-      <Modal />
+      <div className="todo__wrapper">
+        <Todo 
+          Title="Finish Frontend Simplified"
+        />
+        <Todo 
+          Title="Finish Interview Section"
+        />
+        <Todo 
+          Title="Land a 100k Job"
+        />
+      </div>
+       <Modal title="Are you sure you want to delete?"/> 
     </div>
   );
 }
