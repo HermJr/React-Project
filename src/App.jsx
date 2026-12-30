@@ -1,61 +1,21 @@
 import "./App.css";
-import Title from "./components/Title.jsx";
-import Todo from "./components/Todo.jsx";
-import Modal from "./components/Modal.jsx";
-import Counter from "./components/Counter.jsx";
-import React, { useState, useEffect } from "react";
+import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
+import Home from "./pages/Home.jsx";
+import About from "./pages/About";
+import Contact from "./pages/Contact";
+import Nav from "./components/Nav";
+import Users from "./pages/Users";
 
 function App() {
-const [showModal, setShowModal] = useState(false);
-
-function onTodoDelete() {
-  setShowModal(true);
-}
-
-function cancelModal() {
-  setShowModal(false);
-}
-
-function confirmModal() {
-  setShowModal(false);
-}
-
-useEffect(() => {
-  console.log(' ONLY on mount')
-}, [])
-
-useEffect(() => {
-  console.log('on mount AND on${showModal} change')
-  // setShowModal(!showModal)
-}, [showModal])
-
-
-useEffect(() => {
-  console.log('EVERY render')
-})
-
-return (
-  <div>
-    <Title />
-    <div>
-      <input type="text" onChange={(event) => {
-        console.log(event.target.value)
-      }} />
-      <button onClick={() => setShowModal(true)}>Add todo</button>
-    </div>
-    <div className="todo__wrapper">
-      <Todo onTodoDelete={onTodoDelete} title="Finish Frontend Simplified" />
-      <Todo onTodoDelete={onTodoDelete} title="Finish Interview Section" />
-      <Todo onTodoDelete={onTodoDelete} title="Land a 100k Job" />
-    </div>
-    {showModal && (
-      <Modal 
-        cancelModal={cancelModal}
-        confirmModal={confirmModal}
-        title="Confirm Delete?" 
-      />
-  </div>
- );
+  return (
+    <Router>
+      <Nav />
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/users/:username" element={<Users />} />
+      </Routes>
+    </Router>
+  );
 }
 
 export default App;
